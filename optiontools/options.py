@@ -174,7 +174,7 @@ class European(Option):
 		-------
 		float : d1 of the option
 		"""
-		return (np.log(self.So/self.K) + (self.rf + 0.5*self.sigma**2)*self.T) /\
+		return (np.log(self.So/self.K) + (self.rf - self.q + 0.5*self.sigma**2)*self.T) /\
 				(self.sigma*self.T**0.5)
 
 	def get_d2(self) -> float:
@@ -184,7 +184,7 @@ class European(Option):
 		-------
 		float : d1 of the option
 		"""
-		return (np.log(self.So/self.K) + (self.rf - 0.5*self.sigma**2)*self.T) /\
+		return (np.log(self.So/self.K) + (self.rf - self.q - 0.5*self.sigma**2)*self.T) /\
                 (self.sigma*self.T**0.5)
 
 	def delta(self) -> float:
@@ -499,7 +499,7 @@ class AssetOrNothing(Option):
 		-------
 		float : d1 of the option
 		"""
-		return (np.log(self.So/self.K) + (self.rf + 0.5*self.sigma**2)*self.T) /\
+		return (np.log(self.So/self.K) + (self.rf - self.q + 0.5*self.sigma**2)*self.T) /\
 				(self.sigma*self.T**0.5)
 
 	@overrides(Option)
@@ -581,7 +581,7 @@ class CashOrNothing(Option):
 		-------
 		float : d1 of the option
 		"""
-		return (np.log(self.So/self.K) + (self.rf - 0.5*self.sigma**2)*self.T) /\
+		return (np.log(self.So/self.K) + (self.rf - self.q - 0.5*self.sigma**2)*self.T) /\
                 (self.sigma*self.T**0.5)
 
 	@overrides(Option)
